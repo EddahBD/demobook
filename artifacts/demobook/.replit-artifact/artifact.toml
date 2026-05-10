@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "DEMOBOOK"
+version = "1.0.0"
+id = "artifacts/demobook"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25328
+
+[services.development]
+run = "pnpm --filter @workspace/demobook run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/demobook", "run", "build" ]
+publicDir = "artifacts/demobook/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25328"
+BASE_PATH = "/"
